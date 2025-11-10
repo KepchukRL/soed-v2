@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Управление товарами</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background: #f5f5f5; }
+        .header { background: white; padding: 20px; border-radius: 5px; margin-bottom: 20px; }
+        .products { background: white; padding: 20px; border-radius: 5px; }
+        .product-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee; }
+        .actions a { margin-right: 10px; }
+        button, .btn { background: #007bff; color: white; border: none; padding: 8px 15px; border-radius: 3px; text-decoration: none; display: inline-block; cursor: pointer; }
+        .btn-danger { background: #dc3545; }
+        .nav { margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="nav">
+            <h1>Управление товарами</h1>
+            <p>Добро пожаловать, <%= user.login %>! (Роль: <%= user.role %>)</p>
+            <a href="/admin" class="btn">Админ-панель</a>
+            <a href="/catalog" class="btn">Каталог</a>
+            <a href="/logout" class="btn" style="background: #6c757d;">Выйти</a>
+        </div>
+        
+        <div>
+            <a href="/admin/add-product" class="btn">Добавить товар</a>
+            <a href="/admin/add-category" class="btn">Добавить категорию</a>
+            <a href="/admin/add-supplier" class="btn">Добавить поставщика</a>
+        </div>
+    </div>
+
+    <div class="products">
+        <h2>Список товаров</h2>
+        <% products.forEach(product => { %>
+            <div class="product-item">
+                <div>
+                    <strong><%= product.name %></strong>
+                    <br>
+                    <small>Цена: <%= product.price.toFixed(2) %> ₽ | Категория: <%= product.Category.name %> | Поставщик: <%= product.Supplier.name %> | Материал: <%= product.Material.name %> | Страна: <%= product.Country.name %> </small>
+                    <% if (product.description) { %>
+                        <br><small><%= product.description %></small>
+                    <% } %>
+                </div>
+                <div class="actions">
+                    <a href="/admin/edit-product/<%= product.id %>" class="btn">Редактировать</a>
+                    <form action="/admin/delete-product/<%= product.id %>" method="POST" style="display: inline;">
+                        <button type="submit" class="btn btn-danger">Удалить</button>
+                    </form>
+                </div>
+            </div>
+        <% }); %>
+    </div>
+</body>
+</html>

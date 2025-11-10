@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Manrope:wght@200..800&family=Philosopher:ital,wght@0,400;0,700;1,400;1,700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <title>www.tesla56.ru</title>
+
+</head>
+
+<body>
+    <nav>
+        <div class="title">
+            <a href="/main">
+            <div class="logobut">
+                <img src="img/Лого.svg " alt="">
+            </div>
+            </a>
+            <div id="menu-toggle" class="burgerbtn">
+                <img src="img/меню.png" alt="">
+            </div>
+            <div class="searchstroke">
+                <img src="img/Vector.png" alt="">
+                <input class="poisk" type="search" placeholder="Поиск">
+            </div>
+
+            <div class="gorod">
+                <p class="gorodp">Город</p>
+                <select name="" id="">
+                    <option value="">Москва, Московская обл</option>
+                    <option value="">Оренбург, Оренбургская обл</option>
+                    <option value="">Самара, Самарская обл</option>
+                    <option value="">Воронеж, Московская обл</option>
+                </select>
+            </div>
+            <div class="btns">
+                <a href="/login">
+                    <div class="btnprofile">
+                        <img src="img/Page-1.svg" alt="">
+                    </div>
+                </a>
+                <a href="/error">
+                    <div class="btnzakl">
+                        <img src="img/Vector (3).svg" alt="">
+                    </div>
+                </a>
+                <a href="/error">
+                    <div class="btnkorz">
+                        <img src="img/Vector6.svg" alt="">
+                    </div>
+                </a>
+            </div>
+        </div>
+    </nav>
+    <div class="slider-container">
+        <div class="slider">
+            <div class="slide" style="background-image: url(img/Rectangle\ 6.png);">
+                <a href="">
+                    <div class="textslide">
+                        <p class="tl1">Правильная укладка <br> электрического щита <br> в частном доме</p>
+                        <p class="tl2">Подробнее >></p>
+                    </div>
+                </a>
+            </div>
+            <div class="slide" style="background-image: url(img/s2.png);">
+                <a href="">
+                    <div class="textslide">
+                        <p class="tl1">Планирование электрической системы</p>
+                        <p class="tl2">Подробнее >></p>
+                    </div>
+                </a>
+            </div>
+            <div class="slide" style="background-image: url(img/s3.png);">
+                <a href="">
+                    <div class="textslide">
+                        <p class="tl1">Материалы для электропроводки</p>
+                        <p class="tl2">Подробнее >></p>
+                    </div>
+                </a>
+            </div>
+            <div class="slide" style="background-image: url(img/s4.png);">
+                <a href="">
+                    <div class="textslide">
+                        <p class="tl1">Монтаж скрытой проводки</p>
+                        <p class="tl2">Подробнее >></p>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <button class="prev" onclick="prevSlide()">
+            <img src="влево.png" alt="Предыдущий слайд">
+        </button>
+        <button class="next" onclick="nextSlide()">
+            <img src="вправо.png" alt="Следующий слайд">
+        </button>
+    </div>
+    <div class="banners">
+        <div class="b1"><img src="img/Group 6.png" alt=""></div>
+        <div class="b2"><img src="img/Group 7.png" alt=""></div>
+        <div class="b2"><img src="img/Group 8.png" alt=""></div>
+        <div class="b2"><img src="img/Group 9.png" alt=""></div>
+        <div class="b2"><img src="img/Group 10.png" alt=""></div>
+    </div>
+    <div class="popular">
+        <p></p>
+        <div class="tovars">
+            <div class="tovar">
+                <img class="tovarimg" src="img/t8.jpg" alt="изображение товара">
+                <div class="art">
+                    <p>Арт. 00000001</p>
+                </div>
+                <div class="opis">
+                    <p>Щит распределительный встраиваемый Systeme Electric ЩРВ-П-36 36 модулей IP40</p>
+                </div>
+                <div class="cena">
+                    <p>Цена: 3 348 ₽/шт.</p>
+                </div>
+            </div>
+            <div class="tovar">
+                <img class="tovarimg" src="img/t7.jpg" alt="изображение товара">
+                <div class="art">
+                    <p>Арт. 00000002</p>
+                </div>
+                <div class="opis">
+                    <p>Автоматический выключатель Legrand RX3 1P C16 А 4.5 кА</p>
+                </div>
+                <div class="cena">
+                    <p>Цена: 246 ₽/шт.</p>
+                </div>
+            </div>
+            <div class="tovar">
+                <img class="tovarimg" src="img/t12.jpg" alt="изображение товара">
+                <div class="art">
+                    <p>Арт. 00000003</p>
+                </div>
+                <div class="opis">
+                    <p>Автоматический выключатель дифференциального тока IEK Home 1P N C16 А 30 мА 6 кА АС</p>
+                </div>
+                <div class="cena">
+                    <p>Цена: 1 252 ₽/шт.</p>
+                </div>
+            </div>
+            <div class="tovar">
+                <img class="tovarimg" src="img/t11.jpg" alt="изображение товара">
+                <div class="art">
+                    <p>Арт. 00000004</p>
+                </div>
+                <div class="opis">
+                    <p>Автоматический выключатель IEK Home ВА47-29 1P C25 А 4.5 кА</p>
+                </div>
+                <div class="cena">
+                    <p>Цена: 171 ₽/шт.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="menu" class="menu">
+        <button class="menu-item" onclick="closeMenu()"><img class="arrowback" src="Arrow 4.svg" alt=""></button>
+        <div class="menus">
+            <a href="catalog.html">
+                <div class="ssilka">
+                    <p class="m1">Товары</p>
+                    <p class="m2">Всё для обустройства домашней электрики</p>
+                </div>
+            </a>
+            <a href="stati.html">
+                <div class="ssilka">
+                    <p class="m1">Статьи</p>
+                    <p class="m2">Всё о электрике, инструментах и способах сборки
+                        электрооборудования</p>
+                </div>
+            </a>
+            <div class="ssilka">
+                <p class="m1">Проекты и услуги</p>
+                <p class="m2">Готовые проекты по оборудованию электросетей</p>
+            </div>
+        </div>
+
+    </div>
+    <footer>
+        <div class="footer">
+            <div class="left">
+                <p class="t1">Будь в курсе новостей</p>
+                <div class="forma">
+                    <form class="adres" action="">
+                        <input class="adr" type="text" placeholder="Адрес почты">
+                        <button class="podpis">
+                            <p>Подписаться</p>
+                        </button>
+                    </form>
+                    <p class="t2">Подписывая на рассылку, я даю согласие на обработку персональных данных и на получение рекламных
+                        сообщений и новостей о товарах и услугах. Сайт защищён системой reCAPTCHA, к нему применяется
+                        политика конфидециальности и условия использования Google.</p>
+                    <div class="soc">
+                        <div class="social">
+                            <img class="socimg" src="img/vk.svg" alt="">
+                            <p class="soctext">Вконтакте</p>
+                        </div>
+                        <div class="social">
+                            <img class="socimg" src="img/tg.svg" alt="">
+                            <p class="soctext">Telegram</p>
+                        </div>
+                        <div class="social">
+                            <img class="socimg" src="img/ok.svg" alt="">
+                            <p class="soctext">Одноклассники</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <div id="overlay" class="overlay"></div>
+    <script src="slider.js"></script>
+    <script src="menu.js"></script>
+</body>
+
+</html>

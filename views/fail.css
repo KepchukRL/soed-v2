@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Manrope:wght@200..800&family=Philosopher:ital,wght@0,400;0,700;1,400;1,700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Fira Sans", sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #000;
+    color: #fff;
+}
+
+.container {
+    text-align: center;
+}
+
+canvas {
+    border: 1px solid #fff;
+}
+
+.score {
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.t1 {
+    font-size: 64px;
+    font-size: 5em;
+    font-weight: bold;
+    color: white;
+    text-shadow: 0 0 10px #4664B0, 0 0 20px #4664B0, 0 0 30px #4664B0, 0 0 40px #4664B0;
+    animation: lightning 0.5s infinite;
+}
+
+@keyframes lightning {
+    0% {
+        text-shadow: 0 0 10px #4664B0, 0 0 20px #4664B0, 0 0 30px #4664B0, 0 0 40px #4664B0;
+    }
+
+    50% {
+        text-shadow: 0 0 15px #4664B0, 0 0 30px #4664B0, 0 0 45px #4664B0, 0 0 60px #4664B0;
+    }
+
+    100% {
+        text-shadow: 0 0 10px #4664B0, 0 0 20px #4664B0, 0 0 30px #4664B0, 0 0 40px #4664B0;
+    }
+}
+
+.t2 {
+    font-size: 24px;
+}
+
+.per {
+    text-decoration: none;
+    color: #fff;
+    font-size: 18px;
+}

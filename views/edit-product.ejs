@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/add.css">
+    <title>Изменение</title>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Редактировать товар</h1>
+        <div class="nav">
+                      <p>Добро пожаловать, <%= user.login %>! (Роль: <%= user.role %>)</p> 
+            <a href="/admin/products" class="btn btn-secondary">← Назад к товарам</a>
+            <a href="/admin" class="btn btn-secondary">Админ-панель</a>
+        </div>
+
+        <form class="fadd" action="/admin/edit-product/<%= product.id %>" method="POST">
+            <div class="dd">
+                <label for="name">Название товара:</label>
+                <input type="text" id="name" name="name" value="<%= product.name %>" required>
+            </div>
+            <div class="dd">
+                <label for="price">Цена:</label>
+                <input type="number" id="price" name="price" step="0.01" value="<%= product.price %>" required>
+            </div>
+            <div class="opis">
+                <label for="description">Описание:</label>
+                <textarea id="description" name="description" rows="3"><%= product.description || '' %></textarea>
+            </div>
+            <div class="dd">
+                <label for="categoryId">Категория:</label>
+                <select id="categoryId" name="categoryId" required>
+                    <option value="">Выберите категорию</option>
+                    <% categories.forEach(category => { %>
+                        <option value="<%= category.id %>" <%= product.CategoryId === category.id ? 'selected' : '' %>>
+                            <%= category.name %>
+                        </option>
+                    <% }); %>
+                </select>
+            </div>
+             <div class="dd">
+                <label for="countryId">Страна производства:</label>
+                <select id="countryId" name="countryId" required>
+                    <option value="">Выберите страну</option>
+                    <% countries.forEach(country => { %>
+                        <option value="<%= country.id %>"><%= country.name %></option>
+                    <% }); %>
+                </select>
+            </div>
+            
+            <div class="dd">
+                <label for="materialId">Материал изделия:</label>
+                <select id="materialId" name="materialId" required>
+                    <option value="">Выберите материал</option>
+                    <% materials.forEach(material => { %>
+                        <option value="<%= material.id %>"><%= material.name %></option>
+                    <% }); %>
+                </select>
+            </div>
+            <div class="dd">
+                <label for="supplierId">Поставщик:</label>
+                <select id="supplierId" name="supplierId" required>
+                    <option value="">Выберите поставщика</option>
+                    <% suppliers.forEach(supplier => { %>
+                        <option value="<%= supplier.id %>" <%= product.SupplierId === supplier.id ? 'selected' : '' %>>
+                            <%= supplier.name %>
+                        </option>
+                    <% }); %>
+                </select>
+            </div>
+            <div style="margin-top: 15px;">
+                <button type="submit">Сохранить изменения</button>
+            </div>
+        </form>
+    </div>
+</body>
+
+</html>

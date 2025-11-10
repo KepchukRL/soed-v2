@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Админ-панель</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background: #f5f5f5; }
+        .header { background: white; padding: 20px; border-radius: 5px; margin-bottom: 20px; }
+        .products { background: white; padding: 20px; border-radius: 5px; }
+        .product-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee; }
+        .actions a { margin-right: 10px; }
+        button, .btn { background: #38332c; color: white; border: none; padding: 8px 15px; border-radius: 3px; text-decoration: none; display: inline-block; cursor: pointer; }
+        .btn-danger { background: #dc3545; }
+        .nav { margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="nav">
+            <h1>Админ-панель</h1>
+            <p>Добро пожаловать, <%= user.login %>! (Роль: <%= user.role %>)</p>
+            <a href="/catalog" class="btn">Каталог</a>
+            <a href="/main" class="btn btn-secondary">Выйти</a>
+        </div>
+        
+        <div class="admin-links">
+            <div class="admin-card">
+                <h3>Управление товарами</h3>
+                <p>Добавление, редактирование и удаление товаров</p>
+                <a href="/admin/products" class="btn">Перейти</a>
+            </div>
+            <div class="admin-card">
+                <h3>Добавить товар</h3>
+                <p>Добавить новый товар в каталог</p>
+                <a href="/admin/add-product" class="btn">Добавить</a>
+            </div>
+            <div class="admin-card">
+                <h3>Категории</h3>
+                <p>Управление категориями товаров</p>
+                <a href="/admin/add-category" class="btn">Управлять</a>
+            </div>
+            <div class="admin-card">
+                <h3>Поставщики</h3>
+                <p>Управление поставщиками</p>
+                <a href="/admin/add-supplier" class="btn">Управлять</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

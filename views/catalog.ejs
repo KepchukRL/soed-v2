@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог товаров</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Manrope:wght@200..800&family=Philosopher:ital,wght@0,400;0,700;1,400;1,700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/cat.css">
+</head>
+<body>
+    <div class="header">
+        <div class="nav">
+            <h1>Каталог товаров</h1>
+            <p>Добро пожаловать, <%= user.login %>! (Роль: <%= user.role %>)</p>
+            <a class="viit" href="/logout">Выйти</a>
+        </div>
+        <div style="float: right;">
+            <strong>Корзина: <%= cartCount %> товар(ов)</strong>
+        </div>
+    </div>
+
+    <h2>Товары</h2>
+    <div class="products">
+        <% products.forEach(product => { %>
+            <div class="product-card">
+                <h3><%= product.name %></h3>
+                <p><strong>Цена:</strong> <%= product.price.toFixed(2) %> ₽ </p>
+                <p><strong>Категория:</strong> <%= product.Category.name %></p>
+                <p><strong>Поставщик:</strong> <%= product.Supplier.name %></p>
+                <p><strong>Материал:</strong> <%= product.Material.name %>  </p>
+                <p><strong>Страна производства:</strong> <%= product.Country.name %></p>
+                <% if (product.description) { %>
+                    <p><%= product.description %></p>
+                <% } %>
+                <form action="/add-to-cart/<%= product.id %>" method="POST">
+                    <button type="submit">Добавить в корзину</button>
+                </form>
+            </div>
+        <% }); %>
+    </div>
+
+    <div class="cart">
+        <h2>Корзина</h2>
+        <% if (cartItems.length > 0) { %>
+            <% cartItems.forEach(item => { %>
+                <div class="cart-item">
+                    <div>
+                        <strong><%= item.Product.name %></strong>
+                        <br>
+                        <small><%= item.Product.price.toFixed(2) %> ₽ × </small>
+                        <form action="/update-cart/<%= item.id %>" method="POST" style="display: inline;">
+                            <input type="number" name="quantity" value="<%= item.quantity %>" min="1" style="width: 60px;">
+                            <button type="submit">Обновить</button>
+                        </form>
+                    </div>
+                    <div>
+                        <strong><%= (item.Product.price * item.quantity).toFixed(2) %> ₽ </strong>
+                        <form action="/remove-from-cart/<%= item.id %>" method="POST" style="display: inline;">
+                            <button type="submit" style="background: #dc3545; margin-left: 10px;">Удалить</button>
+                        </form>
+                    </div>
+                </div>
+            <% }); %>
+            <div style="text-align: right; margin-top: 20px; font-size: 1.2em;">
+                <strong>Итого: <%= cartItems.reduce((sum, item) => sum + (item.Product.price * item.quantity), 0).toFixed(2) %> ₽ </strong>
+            </div>
+        <% } else { %>
+            <p>Корзина пуста</p>
+        <% } %>
+    </div>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Manrope:wght@200..800&family=Philosopher:ital,wght@0,400;0,700;1,400;1,700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/add.css">
+    
+</head>
+
+<body>
+    <div class="container">
+        <h1>Добавить товар</h1>
+        <div class="nav">
+            
+            <p>Добро пожаловать, <%= user.login %>! (Роль: <%= user.role %>)</p>
+            <a href="/admin/products" class="btn btn-secondary">← Назад к товарам</a>
+            <a href="/admin" class="btn btn-secondary">Админ-панель</a>
+        </div>
+
+        <form class="fadd" action="/admin/add-product" method="POST">
+            <div class="dd">
+                <label for="name">Название товара:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="dd">
+                <label for="price">Цена:</label>
+                <input type="number" id="price" name="price" step="0.01" required>
+            </div>
+            <div class="dd">
+                <label for="description">Описание:</label>
+                <textarea id="description" name="description" rows="1"></textarea>
+            </div>
+            <div class="dd">
+                <label for="categoryId">Категория:</label>
+                <select id="categoryId" name="categoryId" required>
+                    <option value="">Выберите категорию</option>
+                    <% categories.forEach(category=> { %>
+                        <option value="<%= category.id %>">
+                            <%= category.name %>
+                        </option>
+                        <% }); %>
+                </select>
+            </div>
+
+            <div>
+                <label for="countryId">Страна производства:</label>
+                <select id="countryId" name="countryId" required>
+                    <option value="">Выберите страну</option>
+                    <% countries.forEach(country=> { %>
+                        <option value="<%= country.id %>">
+                            <%= country.name %>
+                        </option>
+                        <% }); %>
+                </select>
+            </div>
+
+            <div>
+                <label for="materialId">Материал изделия:</label>
+                <select id="materialId" name="materialId" required>
+                    <option value="">Выберите материал</option>
+                    <% materials.forEach(material=> { %>
+                        <option value="<%= material.id %>">
+                            <%= material.name %>
+                        </option>
+                        <% }); %>
+                </select>
+            </div>
+
+            <div>
+                <label for="supplierId">Поставщик:</label>
+                <select id="supplierId" name="supplierId" required>
+                    <option value="">Выберите поставщика</option>
+                    <% suppliers.forEach(supplier=> { %>
+                        <option value="<%= supplier.id %>">
+                            <%= supplier.name %>
+                        </option>
+                        <% }); %>
+                </select>
+            </div>
+            <div>
+                <button class="addbut" type="submit">Добавить товар</button>
+            </div>
+        </form>
+    </div>
+</body>
+
+</html>

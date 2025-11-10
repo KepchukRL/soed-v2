@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Manrope:wght@200..800&family=Philosopher:ital,wght@0,400;0,700;1,400;1,700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="register.css">
+</head>
+<body>
+    <div id="menu" class="menu">
+        <button class="menu-item" onclick="closeMenu()"><img class="arrowback" src="Arrow 4.svg" alt=""></button>
+        <div class="menus">
+            <a href="catalog.html">
+                <div class="ssilka">
+                    <p class="m1">Товары</p>
+                    <p class="m2">Всё для обустройства домашней электрики</p>
+                </div>
+            </a>
+            <a href="stati.html">
+                <div class="ssilka">
+                    <p class="m1">Статьи</p>
+                    <p class="m2">Всё о электрике, инструментах и способах сборки
+                        электрооборудования</p>
+                </div>
+            </a>
+            <div class="ssilka">
+                <p class="m1">Проекты и услуги</p>
+                <p class="m2">Готовые проекты по оборудованию электросетей</p>
+            </div>
+        </div>
+
+    </div>
+
+    <nav>
+        <div class="title">
+            <a href="/main">
+            <div class="logobut">
+                <img src="img/Лого.svg " alt="">
+            </div>
+            </a>
+            <div id="menu-toggle" class="burgerbtn">
+                <img src="img/меню.png" alt="">
+            </div>
+            <div class="searchstroke">
+                <img src="img/Vector.png" alt="">
+                <input class="poisk" type="search" placeholder="Поиск">
+            </div>
+
+            <div class="gorod">
+                <p class="gorodp">Город</p>
+                <select name="" id="">
+                    <option value="">Москва, Московская обл</option>
+                    <option value="">Оренбург, Оренбургская обл</option>
+                    <option value="">Самара, Самарская обл</option>
+                    <option value="">Воронеж, Московская обл</option>
+                </select>
+            </div>
+            <div class="btns">
+                <a href="auth.html">
+                    <div class="btnprofile">
+                        <img src="img/Page-1.svg" alt="">
+                    </div>
+                </a>
+                <a href="fail.h">
+                    <div class="btnzakl">
+                        <img src="img/Vector (3).svg" alt="">
+                    </div>
+                </a>
+                <a href="korz.html">
+                    <div class="btnkorz">
+                        <img src="img/Vector6.svg" alt="">
+                    </div>
+                </a>
+            </div>
+        </div>
+    </nav>
+    <div class="reg">
+        <h1 class="regist">Регистрация</h1>
+        <form class="auth" action="/register" method="POST">
+            <input class="email" type="text" name="login" placeholder="Логин" required><br>
+            <input class="password" type="password" name="password" placeholder="Пароль" required><br>
+            <select class="rr" name="roleId" required>
+                <option  value="">Выберите роль</option>
+                <% roles.forEach(role => { %>
+                    <option value="<%= role.id %>"><%= role.name %></option>
+                <% }); %>
+            </select><br>
+            <button class="enterbtn" type="submit">Зарегистрироваться</button>
+            <div class="regperehod">
+            <a  class="regperehod" href="/login">Войти</a>
+        </div>
+        </form>
+    </div>
+    
+      <footer>
+        <div class="footer">
+            <div class="left">
+                <p class="t1">Будь в курсе новостей</p>
+                <div class="forma">
+                    <form class="adres" action="">
+                        <input class="adr" type="text" placeholder="Адрес почты">
+                        <button class="podpis">
+                            <p>Подписаться</p>
+                        </button>
+                    </form>
+                    <p class="t2">Подписывая на рассылку, я даю согласие на обработку персональных данных и на получение рекламных
+                        сообщений и новостей о товарах и услугах. Сайт защищён системой reCAPTCHA, к нему применяется
+                        политика конфидециальности и условия использования Google.</p>
+                    <div class="soc">
+                        <div class="social">
+                            <img class="socimg" src="img/vk.svg" alt="">
+                            <p class="soctext">Вконтакте</p>
+                        </div>
+                        <div class="social">
+                            <img class="socimg" src="img/tg.svg" alt="">
+                            <p class="soctext">Telegram</p>
+                        </div>
+                        <div class="social">
+                            <img class="socimg" src="img/ok.svg" alt="">
+                            <p class="soctext">Одноклассники</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+</body>
+</html>
